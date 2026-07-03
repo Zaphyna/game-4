@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASEFRAME — The Unending Murder Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="caseframe" id="caseframe" aria-live="polite">
+    <div class="frame-noise" aria-hidden="true"></div>
+    <div class="lamp-shadow" aria-hidden="true"></div>
+
+    <header class="top-rail">
+      <div class="brand-block">
+        <p class="eyebrow">ENDLESS DETECTIVE LOGIC THRILLER</p>
+        <h1>CASEFRAME</h1>
+      </div>
+
+      <div class="run-start" id="runStartBadge">
+        <span>LET'S START</span>
+        <strong id="runCounter">RUN 000</strong>
+      </div>
+
+      <button class="menu-trigger" id="menuToggle" type="button" aria-expanded="false" aria-controls="menuPanel">
+        <span></span><span></span><span></span>
+        <b>MENU</b>
+      </button>
+    </header>
+
+    <section class="hud-strip" aria-label="indikator kasus">
+      <article class="hud-card long">
+        <div class="hud-label">SANITY</div>
+        <div class="meter" aria-hidden="true"><i id="sanityMeter"></i></div>
+        <strong id="sanityText">100%</strong>
+      </article>
+      <article class="hud-card">
+        <div class="hud-label">CASE</div>
+        <strong id="caseLevel">001</strong>
+      </article>
+      <article class="hud-card">
+        <div class="hud-label">EVIDENCE</div>
+        <strong id="evidenceCount">00/00</strong>
+      </article>
+      <article class="hud-card">
+        <div class="hud-label">PRESSURE</div>
+        <strong id="pressureText">LOW</strong>
+      </article>
+      <article class="hud-card">
+        <div class="hud-label">TRUST</div>
+        <strong id="trustText">100%</strong>
+      </article>
+      <article class="hud-card">
+        <div class="hud-label">SCORE</div>
+        <strong id="scoreText">0</strong>
+      </article>
+    </section>
+
+    <section class="single-frame-grid">
+      <aside class="case-file panel-ink">
+        <div class="panel-heading">
+          <span>CASE DOSSIER</span>
+          <b id="caseDNA">DNA --</b>
+        </div>
+        <h2 id="caseTitle">Belum ada kasus.</h2>
+        <p id="caseSummary">Tekan start. Karena rupanya kasus tidak akan menyelesaikan dirinya sendiri.</p>
+
+        <div class="case-meta">
+          <div><span>Lokasi</span><b id="metaLocation">--</b></div>
+          <div><span>Korban</span><b id="metaVictim">--</b></div>
+          <div><span>Jendela waktu</span><b id="metaWindow">--</b></div>
+        </div>
+
+        <div class="action-stack" id="actionStack">
+          <button data-action="report">Buka Laporan Awal</button>
+          <button data-action="interrogate">Interogasi Tersangka</button>
+          <button data-action="evidence">Periksa Bukti</button>
+          <button data-action="timeline">Susun Timeline</button>
+          <button data-action="deduce" class="danger-action">Deduksi Akhir</button>
+        </div>
+      </aside>
+
+      <section class="investigation-table panel-ink">
+        <div class="paper-scratches" aria-hidden="true"></div>
+
+        <div class="start-overlay" id="startOverlay">
+          <p class="eyebrow">CASEFRAME PROTOCOL</p>
+          <h2 id="startTitle">LET'S START</h2>
+          <p id="startRunLine">RUN 000</p>
+          <p class="start-copy">Kasus baru akan dibuka. Satu orang berbohong sebelum pertanyaan pertama selesai.</p>
+          <button id="startButton" type="button">OPEN THE FILE</button>
+        </div>
+
+        <section class="scene-copy" id="sceneCopy">
+          <p class="scene-kicker" id="sceneKicker">No active case.</p>
+          <h3 id="sceneTitle">Meja investigasi kosong.</h3>
+          <p id="sceneText">Buka kasus untuk mulai membaca laporan, memeriksa bukti, dan mematahkan alibi.</p>
+        </section>
+
+        <section class="dialogue-strip" id="dialogueStrip">
+          <div class="speaker-tag" id="speakerTag">DETECTIVE</div>
+          <p id="dialogueText">“Tidak ada kasus yang rapi. Yang ada cuma kebohongan yang belum terbaca.”</p>
+        </section>
+
+        <section class="evidence-board" id="evidenceBoard" aria-label="papan bukti">
+          <div class="empty-hint">Bukti belum dibuka.</div>
+        </section>
+
+        <section class="choice-panel hidden" id="choicePanel"></section>
+      </section>
+
+      <aside class="side-board panel-ink">
+        <div class="panel-heading">
+          <span>SUSPECT BOARD</span>
+          <b id="suspectCount">0 orang</b>
+        </div>
+        <div class="suspect-list" id="suspectList"></div>
+
+        <div class="timeline-block">
+          <div class="panel-heading small">
+            <span>TIMELINE</span>
+            <b id="timelineStatus">locked</b>
+          </div>
+          <div class="timeline-list" id="timelineList">
+            <p class="muted">Timeline akan terbuka setelah laporan awal dibaca.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="case-log">
+      <span>DETECTIVE LOG</span>
+      <p id="caseLog">Sistem siap. Kasus belum dibuka.</p>
+    </footer>
+
+    <section class="menu-panel hidden" id="menuPanel">
+      <div class="menu-head">
+        <span>CASEFRAME MENU</span>
+        <button id="closeMenu" type="button">Tutup</button>
+      </div>
+      <button data-menu="resume">Resume</button>
+      <button data-menu="restart">Restart Run</button>
+      <button data-menu="stats">Stats</button>
+      <button data-menu="howto">How To Deduce</button>
+      <button data-menu="reset">Reset Data</button>
+      <div class="menu-info" id="menuInfo">Semua menu tetap di dalam frame. Tenang, tidak ada halaman kabur.</div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
